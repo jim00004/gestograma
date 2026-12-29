@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -644,13 +643,11 @@
 
     <div class="card" id="devCard">
       <div class="section-head">
-        <h2 class="section-title">Desarrollo fetal con sentido</h2>
+        <h2 class="section-title">Foco de control</h2>
         <span class="progress-pill" id="devWeekBadge">Sem. --</span>
       </div>
-      <div class="section-caption" id="devHeadline">--</div>
       <div class="food-items">
         <div class="food-alert warn">
-          <div class="food-alert-head"><span>Foco de control</span><span>Consulta</span></div>
           <div id="devFocusText">--</div>
         </div>
       </div>
@@ -1039,15 +1036,15 @@
     ];
 
     const FETAL_DEVELOPMENT = [
-      { maxW: 7, headline: "Implantación y arranque embrionario", focus: "Ácido fólico y yodo (si no se tomaban antes) y programar primera cita." },
-      { maxW: 10, headline: "Organogénesis temprana", focus: "Documento de salud del embarazo y analítica del 1.er trimestre." },
-      { maxW: 13, headline: "Cierre del 1.er trimestre", focus: "Ecografía de 11+1 a 13+6 semanas y cribado combinado." },
-      { maxW: 17, headline: "Transición al 2.º trimestre", focus: "Controles de matrona y revisión de serologías." },
-      { maxW: 21, headline: "Mitad del embarazo y primeros movimientos", focus: "Ecografía morfológica (18–20+6) de anatomía, placenta y líquido." },
-      { maxW: 27, headline: "Maduración sensorial y metabólica", focus: "Analítica del 2.º trimestre y cribado de diabetes gestacional (O'Sullivan)." },
-      { maxW: 32, headline: "Acelerón de peso y preparación pulmonar", focus: "Vacuna dTpa, valoración Anti-D si Rh- y educación maternal." },
-      { maxW: 36, headline: "Recta final y encajamiento progresivo", focus: "Analítica del 3.er trimestre, exudado SGB (35–37+6) y bolsa del hospital." },
-      { maxW: 42, headline: "Término y vigilancia del inicio de parto", focus: "Monitorización fetal, criterio de cada ~5 min y plan de visitas posparto." }
+      { maxW: 7, focus: "Ácido fólico y yodo (si no se tomaban antes) y programar primera cita." },
+      { maxW: 10, focus: "Documento de salud del embarazo y analítica del 1.er trimestre." },
+      { maxW: 13, focus: "Ecografía de 11+1 a 13+6 semanas y cribado combinado." },
+      { maxW: 17, focus: "Controles de matrona y revisión de serologías." },
+      { maxW: 21, focus: "Ecografía morfológica (18–20+6) de anatomía, placenta y líquido." },
+      { maxW: 27, focus: "Analítica del 2.º trimestre y cribado de diabetes gestacional (O'Sullivan)." },
+      { maxW: 32, focus: "Vacuna dTpa, valoración Anti-D si Rh- y educación maternal." },
+      { maxW: 36, focus: "Analítica del 3.er trimestre, exudado SGB (35–37+6) y bolsa del hospital." },
+      { maxW: 42, focus: "Monitorización fetal, criterio de cada ~5 min y plan de visitas posparto." }
     ];
 
     const VISITS = [
@@ -1164,18 +1161,16 @@
     }
 
     function renderFetalDevelopment(diffDays, weeks) {
-      const badge = $("devWeekBadge"), headline = $("devHeadline"), focus = $("devFocusText");
+      const badge = $("devWeekBadge"), focus = $("devFocusText");
       if (!badge) return;
       if (diffDays < 0) {
         badge.textContent = "Pre-FUM";
-        headline.textContent = "Aún sin fecha de gestación activa";
         focus.textContent = "Confirmar test y consultar con matrona.";
         return;
       }
       const w = Math.max(1, weeks);
       const item = FETAL_DEVELOPMENT.find(entry => w <= entry.maxW) || FETAL_DEVELOPMENT[FETAL_DEVELOPMENT.length - 1];
       badge.textContent = `Sem. ${w}`;
-      headline.textContent = item.headline;
       focus.textContent = item.focus;
     }
 
