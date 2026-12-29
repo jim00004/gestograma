@@ -649,14 +649,6 @@
       </div>
       <div class="section-caption" id="devHeadline">--</div>
       <div class="food-items">
-        <div class="food-alert info">
-          <div class="food-alert-head"><span>Bebé</span><span>Hito orientativo</span></div>
-          <div id="devBabyText">--</div>
-        </div>
-        <div class="food-alert safe">
-          <div class="food-alert-head"><span>Gestante</span><span>Qué suele notarse</span></div>
-          <div id="devMomText">--</div>
-        </div>
         <div class="food-alert warn">
           <div class="food-alert-head"><span>Foco de control</span><span>Consulta</span></div>
           <div id="devFocusText">--</div>
@@ -1047,15 +1039,15 @@
     ];
 
     const FETAL_DEVELOPMENT = [
-      { maxW: 7, headline: "Implantación y arranque embrionario", baby: "Se define el tubo neural y comienza la actividad cardíaca primitiva; el embrión es diminuto.", mom: "Falta de regla, cansancio, sensibilidad mamaria o náuseas incipientes.", focus: "Ácido fólico y yodo (si no se tomaban antes) y programar primera cita." },
-      { maxW: 10, headline: "Organogénesis temprana", baby: "Esbozos de extremidades, rasgos faciales y estructuras internas en formación acelerada.", mom: "Náuseas/vómitos, cambios de humor, micción más frecuente.", focus: "Documento de salud del embarazo y analítica del 1.er trimestre." },
-      { maxW: 13, headline: "Cierre del 1.er trimestre", baby: "Órganos principales ya formados; pasa de embrión a feto y aumenta la movilidad.", mom: "A menudo empiezan a ceder las náuseas; persiste el cansancio.", focus: "Ecografía de 11+1 a 13+6 semanas y cribado combinado." },
-      { maxW: 17, headline: "Transición al 2.º trimestre", baby: "Crecimiento esquelético y facial más definido; se perfeccionan reflejos.", mom: "Más energía, congestión nasal o cambios en piel/cabello.", focus: "Controles de matrona y revisión de serologías." },
-      { maxW: 21, headline: "Mitad del embarazo y primeros movimientos", baby: "Mayor coordinación motora; aparecen respuestas a sonidos y luz tenue.", mom: "Posibles primeros aleteos fetales y molestias lumbares o ligamentosas.", focus: "Ecografía morfológica (18–20+6) de anatomía, placenta y líquido." },
-      { maxW: 27, headline: "Maduración sensorial y metabólica", baby: "Alterna sueño y vigilia; acumula algo más de grasa subcutánea.", mom: "Acidez, edema leve al final del día y control de glucemia.", focus: "Analítica del 2.º trimestre y cribado de diabetes gestacional (O'Sullivan)." },
-      { maxW: 32, headline: "Acelerón de peso y preparación pulmonar", baby: "El surfactante pulmonar avanza y los movimientos son más amplios y reconocibles.", mom: "Falta de aire leve, contracciones de Braxton Hicks ocasionales, peor descanso.", focus: "Vacuna dTpa, valoración Anti-D si Rh- y educación maternal." },
-      { maxW: 36, headline: "Recta final y encajamiento progresivo", baby: "Gana reservas energéticas y ajusta postura; el espacio uterino es menor.", mom: "Presión pélvica, fatiga y necesidad de revisar logística de parto.", focus: "Analítica del 3.er trimestre, exudado SGB (35–37+6) y bolsa del hospital." },
-      { maxW: 42, headline: "Término y vigilancia del inicio de parto", baby: "Madurez suficiente para la vida extrauterina; importa mantener su patrón habitual de movimientos.", mom: "Contracciones prodrómicas, cansancio marcado y signos de alarma claros.", focus: "Monitorización fetal, criterio de cada ~5 min y plan de visitas posparto." }
+      { maxW: 7, headline: "Implantación y arranque embrionario", focus: "Ácido fólico y yodo (si no se tomaban antes) y programar primera cita." },
+      { maxW: 10, headline: "Organogénesis temprana", focus: "Documento de salud del embarazo y analítica del 1.er trimestre." },
+      { maxW: 13, headline: "Cierre del 1.er trimestre", focus: "Ecografía de 11+1 a 13+6 semanas y cribado combinado." },
+      { maxW: 17, headline: "Transición al 2.º trimestre", focus: "Controles de matrona y revisión de serologías." },
+      { maxW: 21, headline: "Mitad del embarazo y primeros movimientos", focus: "Ecografía morfológica (18–20+6) de anatomía, placenta y líquido." },
+      { maxW: 27, headline: "Maduración sensorial y metabólica", focus: "Analítica del 2.º trimestre y cribado de diabetes gestacional (O'Sullivan)." },
+      { maxW: 32, headline: "Acelerón de peso y preparación pulmonar", focus: "Vacuna dTpa, valoración Anti-D si Rh- y educación maternal." },
+      { maxW: 36, headline: "Recta final y encajamiento progresivo", focus: "Analítica del 3.er trimestre, exudado SGB (35–37+6) y bolsa del hospital." },
+      { maxW: 42, headline: "Término y vigilancia del inicio de parto", focus: "Monitorización fetal, criterio de cada ~5 min y plan de visitas posparto." }
     ];
 
     const VISITS = [
@@ -1172,13 +1164,11 @@
     }
 
     function renderFetalDevelopment(diffDays, weeks) {
-      const badge = $("devWeekBadge"), headline = $("devHeadline"), baby = $("devBabyText"), mom = $("devMomText"), focus = $("devFocusText");
+      const badge = $("devWeekBadge"), headline = $("devHeadline"), focus = $("devFocusText");
       if (!badge) return;
       if (diffDays < 0) {
         badge.textContent = "Pre-FUM";
         headline.textContent = "Aún sin fecha de gestación activa";
-        baby.textContent = "Ajusta una fecha de referencia posterior a la FUM para ver la etapa.";
-        mom.textContent = "Preparación preconcepcional y hábitos saludables.";
         focus.textContent = "Confirmar test y consultar con matrona.";
         return;
       }
@@ -1186,8 +1176,6 @@
       const item = FETAL_DEVELOPMENT.find(entry => w <= entry.maxW) || FETAL_DEVELOPMENT[FETAL_DEVELOPMENT.length - 1];
       badge.textContent = `Sem. ${w}`;
       headline.textContent = item.headline;
-      baby.textContent = item.baby;
-      mom.textContent = item.mom;
       focus.textContent = item.focus;
     }
 
